@@ -1,0 +1,90 @@
+/* src/about.css */
+
+.wrapper {
+  display: inline-flex;
+  list-style: none;
+  width: 100%;
+  font-family: "Poppins", sans-serif;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
+
+.wrapper .icon {
+  position: relative;
+  background: rgba(255, 255, 255, 0.05); /* Dark glass background */
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  margin: 10px;
+  width: 50px;
+  height: 50px;
+  font-size: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  color: #fff; /* White icon by default */
+}
+
+.wrapper .tooltip {
+  position: absolute;
+  top: 0;
+  font-size: 12px;
+  background: #fff;
+  color: #000;
+  padding: 5px 12px;
+  border-radius: 8px;
+  box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.wrapper .tooltip::before {
+  position: absolute;
+  content: "";
+  height: 8px;
+  width: 8px;
+  background: #fff;
+  bottom: -3px;
+  left: 50%;
+  transform: translate(-50%) rotate(45deg);
+  transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.wrapper .icon:hover .tooltip {
+  top: -45px;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.wrapper .icon:hover span,
+.wrapper .icon:hover .tooltip {
+  text-shadow: 0px -1px 0px rgba(0, 0, 0, 0.1);
+}
+
+/* Brand Hover Colors */
+.wrapper .facebook:hover { background: #1877f2; border-color: #1877f2; }
+.wrapper .twitter:hover { background: #1da1f2; border-color: #1da1f2; }
+.wrapper .instagram:hover { background: #e4405f; border-color: #e4405f; }
+.wrapper .whatsapp:hover { background: #25D366; border-color: #25D366; }
+.wrapper .linkedin:hover { background: #0077B5; border-color: #0077B5; }
+.wrapper .pinterest:hover { background: #E60023; border-color: #E60023; }
+
+/* Photo specific styling */
+.about-photo {
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+    filter: grayscale(20%);
+}
+.about-photo-container:hover .about-photo {
+    transform: scale(1.03);
+    filter: grayscale(0%);
+}

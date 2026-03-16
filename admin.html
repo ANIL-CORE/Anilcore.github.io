@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God Mode | Secure</title> 
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="shared/global.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body class="bg-[#030303] text-white overflow-x-hidden min-h-screen font-sans selection:bg-[#9A79FF] selection:text-black">
+
+    <div class="fixed top-[-10%] left-[-10%] w-[40vw] h-[40vw] bg-[#9A79FF]/10 rounded-full blur-[150px] pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-blue-500/10 rounded-full blur-[150px] pointer-events-none"></div>
+
+    <div id="stealth-screen" class="fixed inset-0 flex flex-col items-center justify-center bg-[#030303] z-[50] transition-all duration-700">
+        
+        <div id="default-404" class="text-center transition-all duration-700 ease-out">
+            <h1 class="text-[120px] md:text-[180px] font-light text-[#111] tracking-tighter select-none leading-none">404</h1>
+            <p class="text-[10px] tracking-[0.4em] uppercase text-zinc-700 mt-4 select-none">Directory Not Found</p>
+        </div>
+
+        <div id="ghost-ui" class="absolute inset-0 flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all duration-700 hidden">
+            <div id="ghost-card" class="bg-white/[0.02] backdrop-blur-2xl border border-white/[0.05] p-12 rounded-[40px] flex flex-col items-center transform scale-90 transition-all duration-700 shadow-2xl w-[90%] max-w-sm">
+                
+                <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-[#9A79FF] to-[#3B82F6] p-[1px] mb-8 shadow-[0_0_30px_rgba(154,121,255,0.2)]">
+                    <div class="w-full h-full bg-[#050505] rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"></path></svg>
+                    </div>
+                </div>
+
+                <div class="h-8 mb-8 flex items-center justify-center">
+                    <h3 id="typing-text" class="luxury-title text-xl text-white tracking-[0.2em] uppercase font-light"></h3>
+                </div>
+
+                <button id="ghost-btn" onclick="proceedToLogin()" class="opacity-0 translate-y-4 transition-all duration-700 bg-white text-black hover:bg-[#9A79FF] hover:text-white px-10 py-4 rounded-full text-[9px] tracking-[0.3em] uppercase font-bold shadow-lg w-full">
+                    Authenticate ➔
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="lockdown-screen" class="fixed inset-0 z-[9999] bg-[#030303]/95 backdrop-blur-xl flex flex-col items-center justify-center opacity-0 pointer-events-none transition-all duration-700">
+        <svg class="w-12 h-12 text-red-500 mb-6 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        <div id="lockdown-text" class="text-red-500 font-mono text-[10px] tracking-[0.5em] uppercase text-center h-4 font-bold drop-shadow-[0_0_15px_rgba(239,68,68,0.5)]"></div>
+    </div>
+
+    <div id="login-overlay" class="fixed inset-0 z-[300] bg-[#030303]/90 backdrop-blur-2xl flex items-center justify-center opacity-0 pointer-events-none transition-all duration-700">
+        <div id="login-card" class="bg-white/[0.02] border border-white/5 p-10 md:p-12 rounded-[40px] w-full max-w-md transition-all duration-700 relative overflow-hidden shadow-2xl scale-95">
+            <div id="normal-header" class="transition-all duration-500 text-center mb-10">
+                <div class="w-12 h-[1px] bg-gradient-to-r from-transparent via-[#9A79FF] to-transparent mx-auto mb-6"></div>
+                <h2 class="text-3xl luxury-title text-white tracking-[0.2em] uppercase font-light">System.<span class="text-[#9A79FF] font-bold">Core</span></h2>
+                <p class="text-[8px] tracking-[0.5em] text-gray-500 uppercase mt-3">Identity Verification</p>
+            </div>
+
+            <div id="login-form" class="flex flex-col gap-5 transition-all duration-500 text-left">
+                <input type="email" id="admin-email" placeholder="Identity" class="w-full bg-black/50 border border-white/5 rounded-2xl px-6 py-4 text-sm text-white focus:outline-none focus:border-[#9A79FF]/50 transition-all placeholder-gray-700">
+                <input type="password" id="admin-pass" placeholder="Passkey" class="w-full bg-black/50 border border-white/5 rounded-2xl px-6 py-4 text-lg text-[#9A79FF] tracking-[0.3em] focus:outline-none focus:border-[#9A79FF]/50 transition-all placeholder-gray-700">
+                
+                <button onclick="loginWithEmail()" id="btn-login" class="mt-4 w-full bg-white text-black font-bold uppercase tracking-[0.3em] text-[9px] py-4 rounded-2xl hover:bg-[#9A79FF] hover:text-white transition-all duration-300">
+                    Initialize ➔
+                </button>
+            </div>
+            
+            <div id="elegant-error" class="hidden opacity-0 scale-95 blur-sm transition-all duration-500 absolute inset-0 flex-col items-center justify-center bg-[#050505]/95 z-50 rounded-[40px]">
+                <h3 class="text-red-500 text-[12px] tracking-[0.5em] uppercase mb-4 font-bold animate-pulse">Access Denied</h3>
+                <p class="text-white text-xs tracking-widest uppercase mb-2">Security Breach Logged</p>
+                <div class="w-16 h-[1px] bg-red-500/30 my-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-core-ui" class="opacity-0 pointer-events-none transition-opacity duration-1000 hidden absolute inset-0 z-10 min-h-screen">
+        <div id="navbar-container"></div>
+        <main class="relative z-10 pt-24 px-6 max-w-5xl mx-auto pb-40 w-full flex flex-col justify-center">
+            
+            <div class="mb-14 flex flex-col md:flex-row justify-between items-start md:items-end w-full reveal active gap-6">
+                <div>
+                    <h1 class="text-5xl md:text-7xl luxury-title uppercase tracking-tighter mb-3">SYSTEM.<span class="text-[#9A79FF] bg-clip-text text-transparent bg-gradient-to-r from-[#9A79FF] to-[#C8B6FF]">CORE</span></h1>
+                    <div class="flex items-center gap-3">
+                        <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                        <p class="text-[10px] tracking-[0.4em] text-gray-400 uppercase">God Mode Authorized</p>
+                    </div>
+                </div>
+                <button onclick="showModule('dashboard')" id="back-btn" class="hidden glass px-6 py-3 rounded-full text-[10px] uppercase tracking-widest text-white hover:bg-white hover:text-black transition-all duration-300">
+                    ← Hub
+                </button>
+            </div>
+            
+            <div id="dashboard-module" class="module active reveal active w-full">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 w-full">
+                    <div onclick="showModule('upload')" class="relative overflow-hidden bg-zinc-900/40 p-8 rounded-[30px] cursor-pointer group border border-white/5 hover:border-[#9A79FF]/50 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#9A79FF]/0 to-[#9A79FF]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <div class="relative z-10">
+                            <div class="text-4xl mb-6 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-500 origin-bottom-left">➕</div>
+                            <h2 class="luxury-title text-2xl mb-1 text-white">Upload</h2>
+                            <p class="text-[9px] tracking-[0.2em] text-gray-500 uppercase">Inject Data</p>
+                        </div>
+                    </div>
+                    <div onclick="showModule('manage'); loadManageCategoriesList();" class="relative overflow-hidden bg-zinc-900/40 p-8 rounded-[30px] cursor-pointer group border border-white/5 hover:border-blue-500/50 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-500/0 to-blue-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <div class="relative z-10">
+                            <div class="text-4xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500 origin-bottom-left">✏️</div>
+                            <h2 class="luxury-title text-2xl mb-1 text-white">Manage</h2>
+                            <p class="text-[9px] tracking-[0.2em] text-gray-500 uppercase">Edit Assets</p>
+                        </div>
+                    </div>
+                    <div onclick="showModule('profile'); loadProfileData();" class="relative overflow-hidden bg-zinc-900/40 p-8 rounded-[30px] cursor-pointer group border border-white/5 hover:border-green-500/50 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-br from-green-500/0 to-green-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <div class="relative z-10">
+                            <div class="text-4xl mb-6 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500 origin-bottom-left">👤</div>
+                            <h2 class="luxury-title text-2xl mb-1 text-white">Profile</h2>
+                            <p class="text-[9px] tracking-[0.2em] text-gray-500 uppercase">About Page</p>
+                        </div>
+                    </div>
+                    <div onclick="showModule('settings')" class="relative overflow-hidden bg-zinc-900/40 p-8 rounded-[30px] cursor-pointer group border border-white/5 hover:border-red-500/50 transition-all duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-br from-red-500/0 to-red-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        <div class="relative z-10">
+                            <div class="text-4xl mb-6 group-hover:scale-110 group-hover:rotate-12 transition-transform duration-500 origin-center">⚙️</div>
+                            <h2 class="luxury-title text-2xl mb-1 text-white">Security</h2>
+                            <p class="text-[9px] tracking-[0.2em] text-gray-500 uppercase">Lockdown</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="profile-module" class="module w-full hidden">
+                <div class="bg-zinc-900/20 backdrop-blur-2xl p-8 md:p-12 rounded-[40px] border border-white/10 w-full relative overflow-hidden shadow-2xl">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-[#9A79FF]/50 to-transparent"></div>
+                    <h3 class="text-[10px] tracking-[0.4em] uppercase text-[#9A79FF] font-bold mb-8">Identity Configuration</h3>
+                    
+                    <div class="flex flex-col gap-10">
+                        <div class="flex flex-col gap-5">
+                            <div class="flex justify-between items-end border-b border-white/10 pb-3">
+                                <div>
+                                    <h4 class="text-lg luxury-title text-white">Profile Gallery</h4>
+                                    <p class="text-[9px] text-gray-500 uppercase tracking-widest mt-1">Upload, Order & Set Main Cover</p>
+                                </div>
+                            </div>
+                            <div class="flex flex-col md:flex-row gap-4 items-center w-full">
+                                <label class="group relative overflow-hidden bg-white hover:bg-gray-200 text-black rounded-2xl px-6 py-4 text-[10px] uppercase tracking-widest cursor-pointer transition-all duration-300 w-full md:w-1/3 text-center shrink-0 font-bold shadow-lg">
+                                    <span class="relative z-10">Upload Media</span>
+                                    <input type="file" id="prof-device-upload" accept="image/*" multiple class="hidden" onchange="uploadProfileImageToCloudinary()">
+                                </label>
+                                <span class="text-[10px] text-gray-600 uppercase font-bold italic">OR</span>
+                                <div class="flex w-full gap-2 relative">
+                                    <input type="text" id="new-prof-img-url" placeholder="Paste external image link..." class="w-full bg-black/50 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-[#9A79FF]/50 transition-all">
+                                    <button type="button" onclick="addProfileImageLink()" class="absolute right-2 top-2 bottom-2 bg-zinc-800 text-white font-bold uppercase tracking-widest text-[9px] px-6 rounded-xl hover:bg-[#9A79FF] hover:text-black transition-colors">Add</button>
+                                </div>
+                            </div>
+                            <div id="prof-img-grid" class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-2"></div>
+                        </div>
+
+                        <div class="grid grid-cols-1 gap-6 border-t border-white/10 pt-8">
+                            <div class="flex flex-col gap-2 relative group">
+                                <label class="text-[9px] tracking-[0.2em] text-gray-500 uppercase ml-2">Display Name</label>
+                                <input type="text" id="prof-name" class="w-full bg-black/50 border border-white/5 rounded-2xl px-6 py-4 text-lg text-white font-light focus:outline-none focus:border-[#9A79FF]/50 focus:bg-white/[0.02] transition-all">
+                            </div>
+                            <div class="flex flex-col gap-2 relative">
+                                <label class="text-[9px] tracking-[0.2em] text-gray-500 uppercase ml-2">Academic & Vision (Bio)</label>
+                                <textarea id="prof-bio" rows="4" class="w-full bg-black/50 border border-white/5 rounded-2xl px-6 py-4 text-sm text-gray-300 leading-relaxed focus:outline-none focus:border-[#9A79FF]/50 focus:bg-white/[0.02] transition-all resize-none"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 border-t border-white/10 pt-8">
+                            <div class="flex flex-col gap-2 relative">
+                                <label class="text-[9px] tracking-[0.2em] text-gray-500 uppercase ml-2">Hobbies & Projects (Comma separated)</label>
+                                <textarea id="prof-hobbies" rows="3" class="w-full bg-black/50 border border-white/5 rounded-2xl px-6 py-4 text-sm text-gray-300 focus:outline-none focus:border-[#9A79FF]/50 transition-all resize-none"></textarea>
+                            </div>
+                            <div class="flex flex-col gap-2 relative">
+                                <label class="text-[9px] tracking-[0.2em] text-gray-500 uppercase ml-2">Vibe & Lifestyle (Comma separated)</label>
+                                <textarea id="prof-vibe" rows="3" class="w-full bg-black/50 border border-white/5 rounded-2xl px-6 py-4 text-sm text-gray-300 focus:outline-none focus:border-[#9A79FF]/50 transition-all resize-none"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-4 border-t border-white/10 pt-8">
+                            <label class="text-[9px] tracking-[0.2em] text-gray-500 uppercase ml-2 mb-2">Social Network Coordinates</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="flex items-center bg-black/50 border border-white/5 rounded-2xl overflow-hidden focus-within:border-[#1877f2]/50 transition-all">
+                                    <div class="p-4 text-[#1877f2] bg-white/5"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg></div>
+                                    <input type="text" id="link-facebook" placeholder="Facebook URL" class="w-full bg-transparent px-4 py-3 text-sm text-white focus:outline-none">
+                                </div>
+                                <div class="flex items-center bg-black/50 border border-white/5 rounded-2xl overflow-hidden focus-within:border-[#1da1f2]/50 transition-all">
+                                    <div class="p-4 text-[#1da1f2] bg-white/5"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/></svg></div>
+                                    <input type="text" id="link-twitter" placeholder="X / Twitter URL" class="w-full bg-transparent px-4 py-3 text-sm text-white focus:outline-none">
+                                </div>
+                                <div class="flex items-center bg-black/50 border border-white/5 rounded-2xl overflow-hidden focus-within:border-[#e4405f]/50 transition-all">
+                                    <div class="p-4 text-[#e4405f] bg-white/5"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></div>
+                                    <input type="text" id="link-instagram" placeholder="Instagram URL" class="w-full bg-transparent px-4 py-3 text-sm text-white focus:outline-none">
+                                </div>
+                                <div class="flex items-center bg-black/50 border border-white/5 rounded-2xl overflow-hidden focus-within:border-[#25D366]/50 transition-all">
+                                    <div class="p-4 text-[#25D366] bg-white/5"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
+                                    <input type="text" id="link-whatsapp" placeholder="WhatsApp URL" class="w-full bg-transparent px-4 py-3 text-sm text-white focus:outline-none">
+                                </div>
+                                <div class="flex items-center bg-black/50 border border-white/5 rounded-2xl overflow-hidden focus-within:border-[#0077B5]/50 transition-all">
+                                    <div class="p-4 text-[#0077B5] bg-white/5"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></div>
+                                    <input type="text" id="link-linkedin" placeholder="LinkedIn URL" class="w-full bg-transparent px-4 py-3 text-sm text-white focus:outline-none">
+                                </div>
+                                <div class="flex items-center bg-black/50 border border-white/5 rounded-2xl overflow-hidden focus-within:border-[#E60023]/50 transition-all">
+                                    <div class="p-4 text-[#E60023] bg-white/5"><svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.785c0-1.673.967-2.922 2.168-2.922 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.951-7.252 4.182 0 7.436 2.981 7.436 6.966 0 4.159-2.631 7.51-6.289 7.51-1.223 0-2.373-.635-2.766-1.385l-.754 2.871c-.273 1.042-1.015 2.345-1.512 3.138 1.163.36 2.411.554 3.708.554 6.62 0 11.987-5.367 11.987-11.987C24.004 5.367 18.638 0 12.017 0z"/></svg></div>
+                                    <input type="text" id="link-pinterest" placeholder="Pinterest URL" class="w-full bg-transparent px-4 py-3 text-sm text-white focus:outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-white/10 pt-8 mt-4 flex justify-end">
+                            <button type="button" onclick="saveProfileData()" id="save-profile-btn" class="bg-[#9A79FF] text-black font-bold uppercase tracking-[0.2em] text-[10px] px-10 py-5 rounded-2xl hover:bg-white transition-all shadow-[0_0_30px_rgba(154,121,255,0.3)] hover:shadow-[0_0_40px_rgba(255,255,255,0.4)] transform hover:-translate-y-1">
+                                Save & Update Mainframe ➔
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="upload-module" class="module w-full hidden">
+                <div class="bg-zinc-900/20 backdrop-blur-2xl p-8 md:p-12 rounded-[40px] border border-white/10 w-full relative overflow-hidden shadow-2xl">
+                    <h3 class="text-[10px] tracking-[0.4em] uppercase text-white font-bold mb-8">Inject Assets</h3>
+                    <form class="flex flex-col gap-6 w-full" id="upload-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-black/50 p-6 rounded-3xl border border-white/5">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[9px] tracking-widest text-gray-500 uppercase ml-2">Global Category</label>
+                                <select id="category-select" onchange="handleCategoryChange()" class="bg-transparent border border-white/10 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-[#9A79FF] appearance-none"></select>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[9px] tracking-widest text-gray-500 uppercase ml-2">Global Folder</label>
+                                <select id="folder-select" class="bg-transparent border border-white/10 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-[#9A79FF] appearance-none" onchange="handleFolderChange()"></select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 transition-all">
+                            <div id="new-category-input" class="flex-col gap-2 hidden">
+                                <input type="text" id="new-category-name" placeholder="Name for new category..." class="w-full bg-black/50 border border-[#9A79FF]/50 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-[#9A79FF]">
+                            </div>
+                            <div id="new-folder-input" class="flex-col gap-2 hidden">
+                                <input type="text" id="new-folder-name" placeholder="Name for new folder..." class="w-full bg-black/50 border border-[#9A79FF]/50 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-[#9A79FF]">
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col gap-4 border-t border-white/10 pt-6 mt-2">
+                            <label class="text-[9px] tracking-[0.2em] text-gray-500 uppercase ml-2">Media Selection</label>
+                            <div class="flex items-center gap-4 bg-black/50 p-3 rounded-[20px] border border-white/5 w-max">
+                                <span id="lbl-link" class="text-[10px] uppercase text-white font-bold transition-colors px-2">Web Link</span>
+                                <label class="relative inline-flex items-center cursor-pointer m-0">
+                                    <input type="checkbox" id="upload-toggle" class="sr-only switch-peer" onchange="toggleUploadMode()">
+                                    <div class="switch-container"><div class="switch-knob"></div></div>
+                                </label>
+                                <span id="lbl-device" class="text-[10px] uppercase text-gray-500 transition-colors px-2">Local Device</span>
+                            </div>
+                            
+                            <input type="file" id="work-file" accept="image/*,video/*" multiple class="w-full bg-black/50 border border-[#9A79FF]/30 rounded-2xl px-5 py-3 text-sm text-gray-400 focus:outline-none hidden" onchange="generateCards()">
+                            <input type="text" id="work-url" placeholder="Paste image/video link here" class="w-full bg-black/50 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-[#9A79FF] block" oninput="generateWebLinkCard()">
+                        </div>
+
+                        <div id="dynamic-cards-container" class="flex flex-col gap-4 w-full mt-4"></div>
+
+                        <button type="button" onclick="openVerifyModal()" class="mt-6 bg-white text-black font-bold uppercase tracking-widest text-[10px] py-4 rounded-2xl hover:bg-[#9A79FF] hover:text-white transition-all shadow-lg">
+                            Next Step ➔
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="manage-module" class="module w-full hidden">
+                <div class="bg-zinc-900/20 backdrop-blur-2xl p-8 md:p-12 rounded-[40px] border border-blue-500/20 w-full relative overflow-hidden shadow-2xl">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-blue-500/50 to-transparent"></div>
+                    <h3 class="text-[10px] tracking-[0.4em] uppercase text-blue-400 font-bold mb-8">Asset Manager</h3>
+                    
+                    <div class="mb-8 p-6 bg-black/50 rounded-3xl border border-white/5">
+                        <div class="flex justify-between items-center mb-4">
+                            <h4 class="text-[10px] tracking-widest text-gray-400 uppercase ml-2">Category Control</h4>
+                            <button id="save-order-btn" onclick="saveCategoryOrder()" class="hidden bg-blue-500 text-white font-bold uppercase tracking-widest text-[9px] py-2 px-6 rounded-xl hover:bg-white hover:text-black transition-all shadow-[0_0_15px_rgba(59,130,246,0.5)]">Save Order</button>
+                        </div>
+                        <div id="category-list-manager" class="flex flex-col gap-2"></div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-black/50 p-6 rounded-3xl border border-white/5 mb-8">
+                        <div class="flex flex-col gap-2">
+                            <label class="text-[9px] tracking-widest text-gray-500 uppercase ml-2">Target Category</label>
+                            <select id="manage-cat" onchange="loadManageFolders()" class="bg-transparent border border-white/10 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-blue-500 appearance-none"></select>
+                        </div>
+                        <div class="flex flex-col gap-2 relative">
+                            <div class="flex justify-between items-end">
+                                <label class="text-[9px] tracking-widest text-gray-500 uppercase ml-2">Target Folder</label>
+                                <button id="btn-rename-folder" onclick="renameFolder()" class="hidden text-[9px] text-[#3B82F6] hover:text-white uppercase tracking-widest font-bold pr-2">✏️ Rename</button>
+                            </div>
+                            <select id="manage-folder" onchange="fetchManageItems()" class="bg-transparent border border-white/10 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-blue-500 appearance-none"></select>
+                        </div>
+                    </div>
+
+                    <div id="manage-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+                </div>
+            </div>
+
+            <div id="settings-module" class="module w-full hidden">
+                <div class="bg-zinc-900/20 backdrop-blur-2xl p-8 md:p-12 rounded-[40px] border border-red-500/20 w-full relative overflow-hidden shadow-2xl text-center">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-[1px] bg-gradient-to-r from-transparent via-red-500/50 to-transparent"></div>
+                    <div class="text-6xl mb-6">🛑</div>
+                    <h3 class="luxury-title text-3xl mb-2 text-red-500">System Lockdown</h3>
+                    <p class="text-[10px] tracking-[0.2em] text-gray-500 uppercase mb-10">Force terminate active mainframe connection</p>
+                    <button type="button" onclick="lockSystem()" class="bg-red-500/10 border border-red-500/50 text-red-500 font-bold uppercase tracking-[0.3em] text-[10px] py-4 px-12 rounded-full hover:bg-red-500 hover:text-white transition-all shadow-[0_0_20px_rgba(239,68,68,0.2)] hover:shadow-[0_0_30px_rgba(239,68,68,0.5)]">
+                        Lock System Now
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="verify-modal" class="fixed inset-0 z-[400] bg-[#050505]/90 backdrop-blur-md hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div id="verify-modal-content" class="bg-zinc-900/50 border border-[#9A79FF]/30 w-full max-w-lg p-10 rounded-[40px] transform scale-95 transition-transform duration-300 relative shadow-2xl">
+            <button onclick="closeVerifyModal()" class="absolute top-8 right-8 text-gray-500 hover:text-white text-xl">✕</button>
+            <h3 class="text-[10px] tracking-[0.4em] uppercase text-[#9A79FF] font-bold mb-8">Confirm Injection</h3>
+            <div class="flex flex-col gap-6 text-sm text-gray-300 mb-10">
+                <div><span class="text-gray-500 uppercase tracking-widest text-[9px] ml-1">Payload Size</span><br><span id="mod-count" class="text-white text-3xl luxury-title"></span></div>
+                <div class="p-5 bg-black/50 border border-white/5 rounded-2xl"><p class="text-[9px] uppercase tracking-widest text-gray-500 mb-2">Target Global Path</p><p class="text-[#9A79FF] font-mono text-xs tracking-wider" id="mod-path"></p></div>
+            </div>
+            <div class="flex justify-between gap-4">
+                <button onclick="closeVerifyModal()" class="w-1/2 border border-white/10 bg-black/50 text-gray-400 hover:text-white font-bold uppercase tracking-widest text-[10px] py-4 rounded-2xl transition-colors">← Edit</button>
+                <button id="final-upload-btn" onclick="uploadDataToFirebase()" class="w-1/2 bg-[#9A79FF] text-black font-bold uppercase tracking-widest text-[10px] py-4 rounded-2xl hover:bg-white transition-all shadow-[0_0_15px_rgba(154,121,255,0.4)]">Inject All ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="edit-item-modal" class="fixed inset-0 z-[400] bg-[#050505]/90 backdrop-blur-md hidden items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+        <div id="edit-item-content" class="bg-zinc-900/50 border border-[#3B82F6]/30 w-full max-w-lg p-10 rounded-[40px] transform scale-95 transition-transform duration-300 relative shadow-2xl">
+            <button onclick="closeEditItemModal()" class="absolute top-8 right-8 text-gray-500 hover:text-white text-xl">✕</button>
+            <h3 class="text-[10px] tracking-[0.4em] uppercase text-[#3B82F6] font-bold mb-8">Edit Asset Details</h3>
+            
+            <input type="hidden" id="edit-cat-id">
+            <input type="hidden" id="edit-folder-id">
+            <input type="hidden" id="edit-work-id">
+
+            <div class="flex flex-col gap-6 mb-10">
+                <div class="flex flex-col gap-2">
+                    <label class="text-[9px] tracking-widest text-gray-500 uppercase ml-2">Title</label>
+                    <input type="text" id="edit-item-title" class="w-full bg-black/50 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-[#3B82F6]">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label class="text-[9px] tracking-widest text-gray-500 uppercase ml-2">Description</label>
+                    <textarea id="edit-item-desc" rows="3" class="w-full bg-black/50 border border-white/10 rounded-2xl px-5 py-4 text-sm text-white focus:outline-none focus:border-[#3B82F6] resize-none"></textarea>
+                </div>
+            </div>
+            
+            <div class="flex justify-between gap-4">
+                <button onclick="closeEditItemModal()" class="w-1/2 border border-white/10 bg-black/50 text-gray-400 hover:text-white font-bold uppercase tracking-widest text-[10px] py-4 rounded-2xl transition-colors">Cancel</button>
+                <button id="save-edit-btn" onclick="saveItemEdits()" class="w-1/2 bg-[#3B82F6] text-white font-bold uppercase tracking-widest text-[10px] py-4 rounded-2xl hover:bg-white hover:text-black transition-all shadow-[0_0_15px_rgba(59,130,246,0.4)]">Save Changes ➔</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-storage-compat.js"></script>
+    <script src="shared/firebase-init.js"></script>
+    <script src="shared/global.js"></script>
+    <script src="admin.js"></script> 
+</body>
+</html>

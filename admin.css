@@ -1,0 +1,65 @@
+/* admin.css */
+
+.switch-container { 
+    position: relative; 
+    display: inline-flex; 
+    width: 70px; 
+    height: 34px; 
+    background: rgba(255, 255, 255, 0.05); 
+    border-radius: 40px; 
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    cursor: pointer; 
+    transition: all 0.4s ease; 
+}
+
+.switch-peer:checked ~ .switch-container { 
+    border-color: #9A79FF; 
+    background: rgba(154, 121, 255, 0.1); 
+}
+
+.switch-knob { 
+    position: absolute; 
+    top: 2px; 
+    left: 2px; 
+    width: 28px; 
+    height: 28px; 
+    background: linear-gradient(145deg, #444, #222); 
+    border-radius: 50%; 
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+}
+
+.switch-knob::after { content: '🔗'; font-size: 12px; }
+
+.switch-peer:checked ~ .switch-container .switch-knob { 
+    left: 38px; 
+    background: linear-gradient(145deg, #C8B6FF, #9A79FF); 
+    box-shadow: 0 0 10px #9A79FF; 
+}
+.switch-peer:checked ~ .switch-container .switch-knob::after { content: '💻'; }
+
+.module { 
+    display: none; 
+    opacity: 0; 
+    transition: opacity 0.5s ease; 
+}
+.module.active { 
+    display: block; 
+    opacity: 1; 
+}
+
+.premium-error-state {
+    border-color: rgba(239, 68, 68, 0.3) !important;
+    box-shadow: 0 0 40px rgba(239, 68, 68, 0.15) !important;
+    transform: scale(0.98);
+}
+
+.luxury-glass {
+    background: rgba(10, 10, 10, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8);
+}

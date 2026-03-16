@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disciplines | Anil.Core</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="shared/global.css">
+</head>
+<body class="bg-[#050505] text-white overflow-x-hidden min-h-screen selection:bg-[#9A79FF] selection:text-black">
+
+    <div class="fixed top-[-10%] right-[-10%] w-[40vw] h-[40vw] bg-[#9A79FF]/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+    <div id="navbar-container"></div>
+
+    <main id="main-content" class="relative z-10 pt-40 px-6 md:px-10 max-w-6xl mx-auto pb-40">
+        
+        <div class="mb-16 reveal active">
+            <p class="text-[10px] tracking-[0.4em] text-[#9A79FF] uppercase mb-4">Explore Portfolios</p>
+            <h1 class="text-6xl md:text-[100px] luxury-title leading-none uppercase tracking-tighter">
+                DISCIPLINES.
+            </h1>
+        </div>
+
+        <div id="dynamic-categories-grid" class="flex flex-col gap-4 reveal active" style="transition-delay: 200ms;">
+            <p class="text-[#9A79FF] tracking-widest text-[10px] uppercase font-bold animate-pulse ml-2">SYNCING WITH MAINFRAME...</p>
+        </div>
+        
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="shared/firebase-init.js"></script>
+    <script src="shared/global.js"></script>
+    
+    <script src="src/work.js"></script>
+</body>
+</html>

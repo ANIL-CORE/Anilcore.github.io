@@ -1,0 +1,128 @@
+/* shared/global.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Outfit:wght@700;900&display=swap');
+
+:root {
+    --bg: #050505;
+    --glass: rgba(255, 255, 255, 0.02);
+    --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    /* bg-black ki jagah CSS variable use karenge taaki orbs dikhein */
+    background-color: var(--bg);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.6;
+}
+
+/* Typography for Expensive Feel */
+.luxury-title { 
+    font-family: 'Outfit', sans-serif; 
+    letter-spacing: -0.05em; 
+    text-transform: uppercase;
+}
+
+/* Glassmorphism Base */
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+}
+
+/* Reveal Animation */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   BACKGROUND MESH ORBS (FIXED VISIBILITY)
+========================================= */
+.bg-mesh { 
+    position: fixed; 
+    inset: 0; 
+    z-index: 0; /* Changed from -1 to 0 taaki piche na chhupe */
+    pointer-events: none; /* Mouse clicks disturb na karein */
+    overflow: hidden; 
+}
+.mesh-orb { 
+    position: absolute; 
+    border-radius: 50%; 
+    filter: blur(90px); /* Thoda blur kam kiya glow ke liye */
+    opacity: 0.35; /* Opacity badha di taaki clearly dikhein */
+    animation: orbit 20s infinite alternate ease-in-out; 
+}
+.orb-1 { width: 600px; height: 600px; background: #1e40af; top: -10%; left: -10%; } /* Blue spot */
+.orb-2 { width: 500px; height: 500px; background: #6b21a8; bottom: -10%; right: -10%; animation-delay: -5s; } /* Purple spot */
+
+@keyframes orbit {
+    from { transform: translate(0,0); }
+    to { transform: translate(100px, 100px); }
+}
+
+/* =========================================
+   CUSTOM LOADER CSS
+========================================= */
+#loader-wrapper {
+    position: fixed; inset: 0; z-index: 9999;
+    background: #050505; 
+    display: flex; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease;
+}
+
+.loader { width: 80px; height: 50px; position: relative; }
+
+.loader-text {
+    position: absolute; top: 0; padding: 0; margin: 0;
+    color: #ffffff; 
+    animation: text_713 3.5s ease both infinite;
+    font-size: .8rem; letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'Outfit', sans-serif;
+}
+
+.load {
+    background-color: #ffffff; 
+    border-radius: 50px; display: block; height: 16px; width: 16px;
+    bottom: 0; position: absolute; transform: translateX(64px);
+    animation: loading_713 3.5s ease both infinite;
+}
+
+.load::before {
+    position: absolute; content: ""; width: 100%; height: 100%;
+    background-color: rgba(255, 255, 255, 0.2); 
+    border-radius: inherit; animation: loading2_713 3.5s ease both infinite;
+}
+
+@keyframes text_713 {
+    0% { letter-spacing: 1px; transform: translateX(0px); }
+    40% { letter-spacing: 2px; transform: translateX(26px); }
+    80% { letter-spacing: 1px; transform: translateX(32px); }
+    90% { letter-spacing: 2px; transform: translateX(0px); }
+    100% { letter-spacing: 1px; transform: translateX(0px); }
+}
+
+@keyframes loading_713 {
+    0% { width: 16px; transform: translateX(0px); }
+    40% { width: 100%; transform: translateX(0px); }
+    80% { width: 16px; transform: translateX(64px); }
+    90% { width: 100%; transform: translateX(0px); }
+    100% { width: 16px; transform: translateX(0px); }
+}
+
+@keyframes loading2_713 {
+    0% { transform: translateX(0px); width: 16px; }
+    40% { transform: translateX(0%); width: 80%; }
+    80% { width: 100%; transform: translateX(0px); }
+    90% { width: 80%; transform: translateX(15px); }
+    100% { transform: translateX(0px); width: 16px; }
+}

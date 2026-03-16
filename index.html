@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>anil.core.portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="shared/global.css">
+    <style>
+        /* Card specific styles */
+        .work-card-img { transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease; }
+        .work-card:hover .work-card-img { transform: scale(1.05); }
+        
+        /* Category Button Active State */
+        .category-btn.active { background: white; color: black; }
+    </style>
+</head>
+<body class="bg-black text-white">
+
+    <div id="navbar-container"></div>
+
+    <main id="main-content" class="relative z-10">
+
+        <section class="min-h-[80vh] flex flex-col justify-center px-10 max-w-7xl mx-auto py-20">
+            <h1 class="text-7xl md:text-[120px] luxury-title leading-[0.85] mb-12 reveal active">
+                BUILDING.<br><span class="opacity-20 italic">SYSTEMS.</span>
+            </h1>
+            <div class="max-w-2xl reveal active" style="transition-delay: 200ms;">
+                <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                    All works showcased are meticulously created and architected by the owner.
+                    This digital ecosystem was engineered with the collaborative intelligence of
+                    <span class="text-white font-medium italic border-b border-white/20">ChatGPT & Gemini</span>.
+                </p>
+                <div class="flex gap-4 items-center">
+                    <span class="w-12 h-[1px] bg-white/20"></span>
+                    <span class="text-[10px] tracking-[0.4em] uppercase text-gray-600">Scroll to explore work</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="px-10 max-w-7xl mx-auto mb-16 reveal active">
+            <div id="dynamic-filters" class="flex flex-wrap gap-3 items-center">
+                <span class="text-[10px] tracking-[0.4em] text-[#9A79FF] uppercase font-bold animate-pulse">SYNCING FILTERS...</span>
+            </div>
+        </section>
+
+        <section id="work" class="px-10 max-w-7xl mx-auto pb-40">
+            <div id="work-grid" class="grid grid-cols-1 md:grid-cols-2 gap-20">
+                <p class="text-gray-500 tracking-widest text-[10px] uppercase">Fetching Latest Projects from Mainframe...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="shared/firebase-init.js"></script>
+    <script src="shared/global.js"></script>
+    
+    <script src="src/home.js"></script>
+
+    <script>
+        let keyBuffer = "";
+        document.addEventListener('keydown', (e) => {
+            // Agar tu form/input box mein type kar raha hai, toh isko ignore karega
+            if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+            
+            keyBuffer += e.key.toLowerCase();
+            // Buffer ko chota rakhega (last 10 keys)
+            if (keyBuffer.length > 10) keyBuffer = keyBuffer.slice(-10);
+
+            // 'admin' type hote hi direct redirect with auto-open signal!
+            if (keyBuffer.endsWith('admin')) {
+                window.location.href = 'admin.html?open=true';
+                keyBuffer = ""; 
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work | Anil.Core</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="shared/global.css">
+    <style>
+        /* === Image Player / Lightbox Styles === */
+        #lightbox-modal {
+            display: none; /* Initially hidden */
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        #lightbox-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        /* The main image being viewed */
+        #lightbox-img {
+            max-width: 90vw;
+            max-h: 90vh;
+            width: auto;
+            h: auto;
+            transition: transform 0.3s ease-out; /* Smooth Zoom/Rotate */
+            transform-origin: center center;
+        }
+
+        /* Stylized media item in the grid to look clickable */
+        .media-item { cursor: pointer; }
+
+    </style>
+</head>
+<body class="bg-black text-white">
+
+    <div id="navbar-container"></div>
+
+    <main class="relative z-10 pt-40 px-10 max-w-7xl mx-auto pb-40">
+        
+        <div class="mb-20 reveal">
+            <p id="proj-meta" class="text-[10px] tracking-[0.4em] text-gray-500 uppercase mb-4">Loading Date — Category</p>
+            <h1 id="proj-title" class="text-6xl md:text-[100px] luxury-title leading-none mb-8 uppercase tracking-tighter">
+                LOADING...
+            </h1>
+            
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end border-t border-white/10 pt-10 mt-16 gap-8">
+                <div class="max-w-2xl">
+                    <p class="text-[10px] tracking-[0.4em] text-gray-600 uppercase mb-4">Project Overview</p>
+                    <p id="proj-desc" class="text-gray-400 text-sm leading-relaxed">
+                        Fetching project details and architecture insights...
+                    </p>
+                </div>
+                <button onclick="shareProject()" class="glass px-8 py-4 rounded-full text-[10px] tracking-widest uppercase hover:bg-white hover:text-black transition-all whitespace-nowrap">
+                    Share Link ↗
+                </button>
+            </div>
+        </div>
+
+        <div id="media-gallery" class="grid grid-cols-2 md:grid-cols-5 gap-4 reveal" style="transition-delay: 200ms;">
+            </div>
+
+    </main>
+
+    <div id="lightbox-modal" class="fixed inset-0 z-[200] bg-black/95 backdrop-blur-sm items-center justify-center p-4">
+        
+        <button onclick="closeLightbox()" class="absolute top-6 right-8 text-gray-400 hover:text-white text-3xl font-light font-mono z-[210]">×</button>
+
+        <div class="relative overflow-hidden flex items-center justify-center">
+            <img id="lightbox-img" src="" alt="Player View" class="scale-100 rotate-0">
+        </div>
+
+        <div class="fixed bottom-10 left-1/2 -translate-x-1/2 flex gap-4 glass px-6 py-3 rounded-full border border-white/10 shadow-xl z-[210]">
+            <button onclick="zoomOut()" class="text-gray-400 hover:text-white text-xl p-2 font-mono">－</button>
+            <button onclick="zoomIn()" class="text-gray-400 hover:text-white text-xl p-2 font-mono">＋</button>
+            <button onclick="rotateImage()" class="text-gray-400 hover:text-white text-xl p-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="shared/firebase-init.js"></script>
+    
+    <script src="shared/global.js"></script>
+    <script src="src/project.js"></script>
+</body>
+</html>

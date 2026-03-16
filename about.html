@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Anil.Core</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="shared/global.css">
+    <link rel="stylesheet" href="src/about.css">
+</head>
+<body class="bg-black text-white">
+
+    <div id="navbar-container"></div>
+
+    <main id="main-content" class="relative z-10 pt-32 pb-40">
+        
+        <section class="max-w-7xl mx-auto px-6 mb-16 reveal active flex justify-center">
+            <ul class="wrapper" id="social-links-wrapper">
+                </ul>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-10 reveal active">
+            
+            <div class="lg:col-span-5 h-[500px] lg:h-[650px] rounded-[40px] overflow-hidden border border-white/10 about-photo-container relative glass group">
+                
+                <div id="about-carousel" class="w-full h-full flex transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                    </div>
+                
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent pointer-events-none"></div>
+
+                <button id="prev-slide" class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full glass border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 hover:bg-white/20 hover:scale-110 transition-all z-10 hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+                <button id="next-slide" class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full glass border border-white/20 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 hover:bg-white/20 hover:scale-110 transition-all z-10 hidden">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+                
+                <div id="carousel-indicators" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-10">
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-6 justify-center">
+                <div class="mb-4">
+                    <p class="text-[10px] tracking-[0.4em] text-[#9A79FF] uppercase mb-2">The Creator</p>
+                    <h1 id="about-name" class="text-6xl md:text-7xl luxury-title uppercase tracking-tighter text-white">
+                        LOADING...
+                    </h1>
+                </div>
+
+                <div class="glass p-8 rounded-[30px] border border-white/5 hover:border-white/20 transition-colors">
+                    <h3 class="text-[10px] tracking-widest text-gray-500 uppercase mb-4 border-b border-white/10 pb-2">Academic & Vision</h3>
+                    <p id="about-bio" class="text-gray-300 text-sm leading-relaxed whitespace-pre-line">
+                        Retrieving core data...
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="glass p-8 rounded-[30px] border border-white/5 hover:border-[#9A79FF]/50 transition-colors group">
+                        <div class="text-3xl mb-4 group-hover:scale-110 transition-transform origin-left">⚙️</div>
+                        <h3 class="text-[10px] tracking-widest text-gray-500 uppercase mb-3 border-b border-white/10 pb-2">Hobbies & Projects</h3>
+                        <ul id="about-hobbies" class="text-gray-300 text-sm flex flex-col gap-2">
+                        </ul>
+                    </div>
+
+                    <div class="glass p-8 rounded-[30px] border border-white/5 hover:border-[#9A79FF]/50 transition-colors group">
+                        <div class="text-3xl mb-4 group-hover:scale-110 transition-transform origin-left">🎧</div>
+                        <h3 class="text-[10px] tracking-widest text-gray-500 uppercase mb-3 border-b border-white/10 pb-2">Vibe & Lifestyle</h3>
+                        <ul id="about-vibe" class="text-gray-300 text-sm flex flex-col gap-2">
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="shared/firebase-init.js"></script>
+    <script src="shared/global.js"></script>
+    <script src="src/about.js"></script>
+</body>
+</html>

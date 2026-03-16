@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Category | Anil.Core</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="shared/global.css">
+</head>
+<body class="bg-[#050505] text-white overflow-x-hidden min-h-screen selection:bg-[#9A79FF] selection:text-black">
+
+    <div class="fixed top-[-20%] left-[-10%] w-[50vw] h-[50vw] bg-[#9A79FF]/10 rounded-full blur-[150px] pointer-events-none z-0"></div>
+    <div class="fixed bottom-[-20%] right-[-10%] w-[40vw] h-[40vw] bg-blue-500/10 rounded-full blur-[150px] pointer-events-none z-0"></div>
+
+    <div id="navbar-container"></div>
+
+    <main id="main-content" class="relative z-10 pt-40 px-6 md:px-10 max-w-7xl mx-auto pb-40">
+        
+        <div class="mb-16 reveal border-b border-white/10 pb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <p class="text-[10px] tracking-[0.4em] text-[#9A79FF] uppercase mb-4 flex items-center gap-3">
+                    <span class="w-8 h-[1px] bg-[#9A79FF]"></span> Portfolio Collection
+                </p>
+                <h1 id="category-title" class="text-6xl md:text-[100px] luxury-title leading-none uppercase tracking-tighter drop-shadow-2xl">
+                    LOADING...
+                </h1>
+            </div>
+            <div class="md:text-right">
+                <p id="category-count" class="text-[10px] tracking-[0.3em] text-gray-500 uppercase animate-pulse">
+                    SCANNING MAINFRAME...
+                </p>
+            </div>
+        </div>
+
+        <div id="category-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 reveal" style="transition-delay: 200ms;">
+            </div>
+
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="shared/firebase-init.js"></script>
+    <script src="shared/global.js"></script>
+    <script src="src/category.js"></script>
+</body>
+</html>
