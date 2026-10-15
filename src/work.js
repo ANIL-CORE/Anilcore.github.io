@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         let index = 1;
         
         // Map through each category and build the PRO List Card
-        const catPromises = catSnap.docs.map(async (doc) => {
+        const catPromises = catSnap.docs.map(async (doc, imageIndex) => {
             const catId = doc.id;
             const catData = doc.data();
             const catName = catData.name;
@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <a href="category.html?id=${catId}" class="group relative block bg-zinc-900/30 p-8 md:p-12 rounded-[40px] border border-white/5 hover:border-[#9A79FF]/50 transition-all duration-700 overflow-hidden">
                     
                     <div class="absolute inset-0 z-0">
-                        <img src="${coverImg}" class="w-full h-full object-cover opacity-0 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700">
+                        <img src="${coverImg}" loading="${imageIndex === 0 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-cover opacity-0 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700">
                     </div>
                     
                     <div class="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/80 to-transparent z-0"></div>

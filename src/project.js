@@ -38,13 +38,13 @@ async function loadProjectGallery() {
         // 3. Render 5-Column Grid
         gallery.className = "columns-1 sm:columns-2 md:columns-3 lg:columns-4 xl:columns-5 gap-4 space-y-4";
         
-        gallery.innerHTML = worksSnap.docs.map(doc => {
+        gallery.innerHTML = worksSnap.docs.map((doc, imageIndex) => {
             const data = doc.data();
             return `
                 <div class="break-inside-avoid reveal active mb-4">
                     <div class="glass p-2 rounded-2xl border border-white/5 hover:border-[#9A79FF]/30 transition-all duration-500 group overflow-hidden cursor-pointer" 
                          onclick="openLightbox('${data.imageUrl}')">
-                        <img src="${data.imageUrl}" 
+                        <img src="${data.imageUrl}" loading="${imageIndex === 0 ? 'eager' : 'lazy'}" decoding="async"
                              class="w-full h-auto rounded-xl object-cover opacity-80 group-hover:opacity-100 transition-all duration-700">
                     </div>
                 </div>

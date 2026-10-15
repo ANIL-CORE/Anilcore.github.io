@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
 
         // 3. Build Cards with Cover Image Logic
-        const folderPromises = foldersSnap.docs.map(async (doc) => {
+        const folderPromises = foldersSnap.docs.map(async (doc, imageIndex) => {
             const folderData = doc.data();
             const folderId = doc.id;
 
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 <a href="project.html?cat=${categoryId}&folder=${folderId}" class="group relative block bg-zinc-900/30 p-4 rounded-[40px] border border-white/5 hover:border-[#9A79FF]/50 transition-all duration-500 overflow-hidden shadow-lg hover:shadow-[0_0_30px_rgba(154,121,255,0.15)]">
                     
                     <div class="relative h-[350px] sm:h-[400px] rounded-[30px] overflow-hidden bg-black">
-                        <img src="${coverImg}" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
+                        <img src="${coverImg}" loading="${imageIndex === 0 ? 'eager' : 'lazy'}" decoding="async" class="w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
                         <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-all duration-500"></div>
                     </div>
                     

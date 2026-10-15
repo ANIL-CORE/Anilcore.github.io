@@ -4,11 +4,9 @@ function initCustomLoader() {
     if(document.getElementById('loader-wrapper')) return;
     const loaderHTML = `<div id="loader-wrapper"><div class="loader"><span class="loader-text">loading</span><span class="load"></span></div></div>`;
     document.body.insertAdjacentHTML('afterbegin', loaderHTML);
-    window.addEventListener('load', () => {
-        setTimeout(() => {
-            const wrapper = document.getElementById('loader-wrapper');
-            if(wrapper) { wrapper.style.opacity = '0'; setTimeout(() => wrapper.remove(), 800); }
-        }, 1000); 
+    document.addEventListener('DOMContentLoaded', () => {
+        const wrapper = document.getElementById('loader-wrapper');
+        if(wrapper) { wrapper.style.opacity = '0'; setTimeout(() => wrapper.remove(), 800); }
     });
 }
 
